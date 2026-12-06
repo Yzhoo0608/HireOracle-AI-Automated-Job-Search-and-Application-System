@@ -366,7 +366,7 @@ export async function getCVProfile(userId: string): Promise<CVProfile | null> {
 
 export function extractJobStreetId(url: string | null | undefined): string | null {
   if (!url) return null;
-  const match = url.match(new RegExp('/job/(\\\\d+)', 'i'));
+  const match = url.match(/\/job\/(\d+)/i);
   return match ? match[1] : null;
 }
 

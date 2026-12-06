@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import { ask, askJSON } from '../groq';
+import { extractJobStreetId } from '../db';
 import type { Job, JobSearchRequest } from '@/shared/types';
 
 export async function searchJobs(filters: JobSearchRequest, userSkills: string[] = []): Promise<Omit<Job, 'id' | 'created_at'>[]> {
@@ -152,9 +153,12 @@ export async function searchJobs(filters: JobSearchRequest, userSkills: string[]
         let addedCount = 0;
         for (const job of cards) {
           if (job.title && job.href) {
-            const jobUrl = job.href.startsWith('http') ? job.href : `${baseUrl}${job.href}`;
-            if (!seenUrls.has(jobUrl)) {
-              seenUrls.add(jobUrl);
+            const rawJobUrl = job.href.startsWith('http') ? job.href : `${baseUrl}${job.href}`;
+            const jobUrl = rawJobUrl.split('#')[0];
+            const jobStreetId = extractJobStreetId(jobUrl);
+            const dedupeKey = jobStreetId ? `jobstreet:${jobStreetId}` : jobUrl;
+            if (!seenUrls.has(dedupeKey)) {
+              seenUrls.add(dedupeKey);
               rawResults.push({
                 title: job.title,
                 company: job.company || 'Unknown Company',
