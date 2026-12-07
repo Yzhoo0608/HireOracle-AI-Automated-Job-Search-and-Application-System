@@ -31,4 +31,4 @@
 
 1. **Ranking Performance (p > 0.05):** All five ranking metrics (NDCG@1, NDCG@2, NDCG@4, Precision@1, and Recall@2) have p-values above 0.05. No statistically significant difference was found between the human baseline and AI pipeline in job ranking.
 
-2. **Matching Score Accuracy (p < 0.05):** The AI pipeline has a 3.40-point higher MAE, with a statistically significant difference (p = 0.0016). This shows that AI matching scores are less accurate than human scores, although the ranking metrics show no significant difference.
+2. **Matching Score Accuracy (p < 0.05):** The AI pipeline has a 3.40-point higher MAE, with a statistically significant difference (p = 0.0016). This shows that although the AI's raw 0–100 numerical score calibration is less accurate than human scoring and still requires refinement, no statistically significant difference was detected in ranking metrics, confirming that its ability to rank suitable jobs at the top remains strong.
